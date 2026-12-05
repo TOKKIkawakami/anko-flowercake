@@ -5,41 +5,18 @@
 """
 import math
 
-from PIL import Image, ImageDraw, ImageFilter
-
 from make_practice_reel import background_anko
 from make_reel import (ANKO, ASSETS, PINK, ROOT, W, WHITE, background, brand, card,
                        ease_back, ease_out, font, paste, pill, render, text)
 
 OUT = ROOT / "reel" / "tokki_december_tools_reel.mp4"
 LABEL = "道具 入荷しました"
-SILVER = (150, 150, 158)
-
-
-def number_card(num, size=(420, 420), radius=40):
-    """写真がない口金用：銀色の丸に番号を入れたカード（card() と同じ見た目の枠）。"""
-    cw, ch = size
-    pad = 60
-    out = Image.new("RGBA", (cw + pad * 2, ch + pad * 2), (0, 0, 0, 0))
-    shadow = Image.new("RGBA", out.size, (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle(
-        (pad, pad + 16, pad + cw, pad + ch + 16), radius=radius, fill=(120, 60, 60, 70))
-    out.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(22)))
-    d = ImageDraw.Draw(out)
-    d.rounded_rectangle((pad, pad, pad + cw, pad + ch), radius=radius, fill=WHITE + (255,))
-    r = min(cw, ch) * 0.34
-    cx, cy = pad + cw / 2, pad + ch / 2 - 20
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(214, 214, 220, 255), outline=SILVER + (255,), width=6)
-    d.text((cx, cy), num, font=font(int(r * 0.8), 800), fill=(60, 60, 66), anchor="mm")
-    d.text((cx, pad + ch - 40), f"TIP {num}", font=font(34, 800), fill=(60, 60, 66), anchor="mm")
-    return out
 
 
 C101_102 = card(ASSETS / "wilton101_102.png", (640, 530), fit=True)
 C103 = card(ASSETS / "wilton103.png", (900, 600))
 C104 = card(ASSETS / "wilton104.png", (900, 600))
 C123 = card(ASSETS / "wilton123.png", (900, 600), fit=True)
-C124 = number_card("124")
 C_COUPLER = card(ASSETS / "coupler.png", (620, 560), fit=True)
 C_STAND_ROSES = card(ASSETS / "nail_stand_roses.png", (640, 640))
 C_NAIL = card(ASSETS / "flower_nail.png", (300, 300), radius=30, fit=True)
@@ -133,8 +110,8 @@ SCENES = [
                      "いちばん小さい花びら口金", "小花・つぼみ・飾りの花に")),
     (2.2, item_scene("定番", "Wilton #103・#104", [(C103, W / 2, -150, 0.52), (C104, W / 2, 230, 0.52)],
                      "いちばん使う花びら口金", "バラ・カーネーションに")),
-    (2.2, item_scene("大輪に", "Wilton #123・#124", [(C123, W / 2, -170, 0.6), (C124, W / 2, 230, 0.62)],
-                     "大きな花びら口金", "大輪のバラ・ピオニーに")),
+    (2.2, item_scene("大輪に", "Wilton #123・#124", [(C123, W / 2, 0, 0.85)],
+                     "大きな花びら口金（写真は#123）", "#124はさらに大きい花びらに")),
     (2.2, item_scene("口金交換", "カップラー（小）", [(C_COUPLER, W / 2, 0, 0.95)],
                      "袋はそのまま、口金だけ交換", "5個セットで色ごとに使える")),
     (2.6, item_scene("あると便利", "フラワーネイル台", [(C_STAND_ROSES, W / 2 - 110, -20, 0.88),
