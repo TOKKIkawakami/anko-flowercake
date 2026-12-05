@@ -17,6 +17,7 @@ C101_102 = card(ASSETS / "wilton101_102.png", (640, 530), fit=True)
 C103 = card(ASSETS / "wilton103.png", (900, 600))
 C104 = card(ASSETS / "wilton104.png", (900, 600))
 C123 = card(ASSETS / "wilton123.png", (900, 600), fit=True)
+C124 = card(ASSETS / "wilton124.png", (900, 600), fit=True)
 C_COUPLER = card(ASSETS / "coupler.png", (620, 560), fit=True)
 C_STAND_ROSES = card(ASSETS / "nail_stand_roses.png", (640, 640))
 C_NAIL = card(ASSETS / "flower_nail.png", (300, 300), radius=30, fit=True)
@@ -110,8 +111,8 @@ SCENES = [
                      "いちばん小さい花びら口金", "小花・つぼみ・飾りの花に")),
     (2.2, item_scene("定番", "Wilton #103・#104", [(C103, W / 2, -150, 0.52), (C104, W / 2, 230, 0.52)],
                      "いちばん使う花びら口金", "バラ・カーネーションに")),
-    (2.2, item_scene("大輪に", "Wilton #123・#124", [(C123, W / 2, 0, 0.85)],
-                     "大きな花びら口金（写真は#123）", "#124はさらに大きい花びらに")),
+    (2.2, item_scene("大輪に", "Wilton #123・#124", [(C123, W / 2, -150, 0.52), (C124, W / 2, 230, 0.52)],
+                     "大きな花びら口金", "大輪のバラ・ピオニーに")),
     (2.2, item_scene("口金交換", "カップラー（小）", [(C_COUPLER, W / 2, 0, 0.95)],
                      "袋はそのまま、口金だけ交換", "5個セットで色ごとに使える")),
     (2.6, item_scene("あると便利", "フラワーネイル台", [(C_STAND_ROSES, W / 2 - 110, -20, 0.88),
