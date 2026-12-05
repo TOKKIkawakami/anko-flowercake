@@ -7,7 +7,8 @@ import math
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from make_reel import (ANKO, ASSETS, PINK, ROOT, W, WHITE, brand, card,
+from make_practice_reel import background_anko
+from make_reel import (ANKO, ASSETS, PINK, ROOT, W, WHITE, background, brand, card,
                        ease_back, ease_out, font, paste, pill, render, text)
 
 OUT = ROOT / "reel" / "tokki_december_tools_reel.mp4"
@@ -81,6 +82,26 @@ def item_scene(tag, name, cards, line1, line2, cards_y=880):
     return scene
 
 
+C_ANKO = card(ASSETS / "chunseol_1kg.png", (560, 560), radius=40, fit=True)
+OCHRE = (196, 122, 32)
+
+
+def scene_anko(base, d, t):
+    brand(base, d, "あんこも販売中")
+    a = ease_back(t / 0.45)
+    pill(base, W / 2, 400, 880 * min(1, max(a, 0)), 170, OCHRE)
+    if a > 0.6:
+        text(d, (W / 2, 400), "あんこも絶賛販売中！", 72, WHITE)
+    s2 = ease_back((t - 0.2) / 0.5)
+    if s2 > 0:
+        paste(base, C_ANKO, W / 2, 820, scale=0.7 + 0.3 * s2, alpha=min(1, s2))
+    a2 = ease_out((t - 0.6) / 0.35)
+    if a2 > 0:
+        text(d, (W / 2, 1200), "チュンソル 白あん", 64, ANKO, alpha=a2, base=base)
+        text(d, (W / 2, 1300), "開封前は常温保管OK", 50, OCHRE, alpha=a2, base=base)
+        text(d, (W / 2, 1400), "道具と一緒なら送料1回分", 46, ANKO, bold=False, alpha=a2, base=base)
+
+
 def scene_cta(base, d, t):
     a = ease_back(t / 0.45)
     pill(base, W / 2, 520, 840 * min(1, max(a, 0)), 170, ANKO)
@@ -124,8 +145,17 @@ SCENES = [
     (2.2, item_scene("下準備・仕上げ", "スクレーパー・リフター",
                      [(C_SCRAPER, 300, 0, 0.92), (C_LIFTER, 780, 0, 0.92)],
                      "あんこを練る／花を崩さず移す", "あると作業がぐっとラクに")),
+    (2.4, scene_anko),
     (3.6, scene_cta),
 ]
 
+# あんこの場面だけベージュ背景
+_ANKO_START = sum(dur for dur, _ in SCENES[:-2])
+_ANKO_END = _ANKO_START + SCENES[-2][0]
+
+
+def bg(g):
+    return background_anko(g) if _ANKO_START <= g < _ANKO_END else background(g)
+
 if __name__ == "__main__":
-    render(SCENES, OUT)
+    render(SCENES, OUT, bg_fn=bg)
